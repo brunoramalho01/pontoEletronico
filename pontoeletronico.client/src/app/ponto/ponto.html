@@ -1,0 +1,58 @@
+<div class="dashboard-container">
+  <header class="header-dashboard">
+    <div class="user-info">
+      <h3>Olá, {{ usuarioLogado?.nome }}</h3>
+      <span class="badge-role">{{ usuarioLogado?.cargo }}</span>
+    </div>
+    <button class="btn-logout" (click)="fazerLogout()">Sair do Sistema</button>
+  </header>
+
+  <main class="main-content">
+    <section class="ponto-card">
+      <h2>Registro de Frequência 🕒</h2>
+      <p>Selecione a operação correspondente ao seu horário atual:</p>
+
+      <div class="btn-actions">
+        <button class="btn-entrada" [disabled]="carregando" (click)="registrarPonto(0)">
+          Registrar Entrada
+        </button>
+        <button class="btn-saida" [disabled]="carregando" (click)="registrarPonto(1)">
+          Registrar Saída
+        </button>
+      </div>
+
+      <div *ngIf="mensagemSucesso" class="alert-success">{{ mensagemSucesso }}</div>
+      <div *ngIf="mensagemErro" class="alert-danger">{{ mensagemErro }}</div>
+    </section>
+
+    <section class="historico-section">
+      <h3>Meus Registros Passados</h3>
+
+      <div class="table-responsive">
+        <table class="table-ponto">
+          <thead>
+            <tr>
+              <th>Data & Hora</th>
+              <th>Operação</th>
+              <th>IP de Origem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ponto of pontos">
+              <td>{{ ponto.dataHora }}</td>
+              <td>
+                <span [class]="ponto.tipo === 'Entrada' ? 'badge-entrada' : 'badge-saida'">
+                  {{ ponto.tipo }}
+                </span>
+              </td>
+              <td class="ip-text">{{ ponto.ipOrigem }}</td>
+            </tr>
+            <tr *ngIf="pontos.length === 0">
+              <td colspan="3" class="text-center">Nenhuma marcação de ponto localizada para este funcionário.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

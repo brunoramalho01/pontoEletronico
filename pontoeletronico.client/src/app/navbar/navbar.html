@@ -1,0 +1,54 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <mat-icon class="brand-icon">schedule</mat-icon>
+      <span class="brand-text">Ponto Eletrônico</span>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="menuAberto">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <div class="navbar-menu" [class.menu-aberto]="menuAberto">
+      <div class="user-info-mobile">
+        <div class="user-avatar">{{ usuarioLogado?.nome?.charAt(0) }}</div>
+        <div>
+          <div class="user-name">{{ usuarioLogado?.nome }}</div>
+          <div class="user-role">{{ usuarioLogado?.cargo }}</div>
+        </div>
+      </div>
+
+      <a routerLink="/registro-ponto" routerLinkActive="active" (click)="fecharMenu()" class="nav-link">
+        <mat-icon class="nav-icon">edit</mat-icon>
+        <span>Registrar Ponto</span>
+      </a>
+
+      <a routerLink="/consulta-pontos" routerLinkActive="active" (click)="fecharMenu()" class="nav-link">
+        <mat-icon class="nav-icon">bar_chart</mat-icon>
+        <span>Consultar Pontos</span>
+      </a>
+
+      <a *ngIf="ehAdmin" routerLink="/admin/criar-usuario" routerLinkActive="active" (click)="fecharMenu()" class="nav-link admin-link">
+        <mat-icon class="nav-icon">person_add</mat-icon>
+        <span>Criar Usuário</span>
+      </a>
+
+      <button class="nav-link logout-btn" (click)="logout()">
+        <mat-icon class="nav-icon">logout</mat-icon>
+        <span>Sair</span>
+      </button>
+    </div>
+
+    <div class="navbar-user-desktop">
+      <div class="user-info">
+        <span class="user-name">{{ usuarioLogado?.nome }}</span>
+        <span class="user-role-badge">{{ usuarioLogado?.cargo }}</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Overlay para fechar menu ao clicar fora -->
+<div class="menu-overlay" *ngIf="menuAberto" (click)="fecharMenu()"></div>

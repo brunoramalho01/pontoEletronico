@@ -1,0 +1,72 @@
+<div class="registro-container">
+  <div class="registro-card">
+    <div class="card-header">
+      <h2><mat-icon>schedule</mat-icon> Registrar Ponto</h2>
+      <p class="subtitle">Registre sua presença com um único clique</p>
+    </div>
+
+    <div class="relogio-display">
+      <div class="hora-atual">{{ dataHoraAtual }}</div>
+    </div>
+
+    <div class="user-badge">
+      <div class="user-icon">{{ usuarioLogado?.nome?.charAt(0) }}</div>
+      <div>
+        <div class="user-name">{{ usuarioLogado?.nome }}</div>
+        <div class="user-cargo">{{ usuarioLogado?.cargo }}</div>
+      </div>
+    </div>
+
+    <div class="info-proximo-registro" *ngIf="proximoTipo && !carregandoInfo">
+      <div class="info-label">Próximo Registro:</div>
+      <div class="tipo-badge" [class.tipo-entrada]="proximoTipo.proximoTipo === 0" [class.tipo-saida]="proximoTipo.proximoTipo === 1">
+        <mat-icon class="tipo-icon" [style.color]="proximoTipo.proximoTipo === 0 ? '#4caf50' : '#f44336'">fiber_manual_record</mat-icon>
+        <span class="tipo-text">{{ proximoTipo.proximoTipoDescricao }}</span>
+      </div>
+
+      <div class="ultimo-registro" *ngIf="proximoTipo.ultimoRegistro.horario">
+        <small>Último registro: {{ proximoTipo.ultimoRegistro.tipo }} às {{ proximoTipo.ultimoRegistro.horario }}</small>
+      </div>
+      <div class="primeiro-registro" *ngIf="!proximoTipo.ultimoRegistro.horario">
+        <small>{{ proximoTipo.ultimoRegistro.tipo }}</small>
+      </div>
+    </div>
+
+    <div class="loading-info" *ngIf="carregandoInfo">
+      <div class="spinner-small"></div>
+      <span>Carregando informações...</span>
+    </div>
+
+    <div class="btn-actions">
+      <button 
+        class="btn-registrar" 
+        [disabled]="carregando || carregandoInfo" 
+        (click)="registrarPonto()">
+        <mat-icon class="btn-icon">pan_tool</mat-icon>
+        <span class="btn-text">{{ carregando ? 'Registrando...' : 'Registrar Ponto' }}</span>
+      </button>
+    </div>
+
+    <div *ngIf="carregando" class="loading">
+      <div class="spinner"></div>
+      <span>Processando...</span>
+    </div>
+
+    <div *ngIf="mensagemSucesso" class="alert-success">
+      <mat-icon class="alert-icon">check_circle</mat-icon>
+      {{ mensagemSucesso }}
+    </div>
+
+    <div *ngIf="mensagemErro" class="alert-danger">
+      <mat-icon class="alert-icon">cancel</mat-icon>
+      {{ mensagemErro }}
+    </div>
+
+    <div class="info-box">
+      <p class="info-text">
+        <strong>Importante:</strong> O sistema identifica automaticamente se é entrada ou saída. 
+        O primeiro registro do dia é sempre uma entrada.
+      </p>
+    </div>
+  </div>
+</div>

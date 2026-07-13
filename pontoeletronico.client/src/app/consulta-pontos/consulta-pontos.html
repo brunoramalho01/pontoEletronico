@@ -1,0 +1,88 @@
+<div class="consulta-container">
+  <div class="consulta-header">
+    <h2><mat-icon>bar_chart</mat-icon> Histórico de Pontos</h2>
+    <button class="btn-atualizar" (click)="carregarMeusPontos()" [disabled]="carregando">
+      <mat-icon class="refresh-icon" [class.spinning]="carregando">refresh</mat-icon>
+      Atualizar
+    </button>
+  </div>
+
+  <div class="filtros">
+    <button 
+      class="filtro-btn" 
+      [class.active]="filtroTipo === 'todos'"
+      (click)="setFiltro('todos')">
+      Todos
+    </button>
+    <button 
+      class="filtro-btn filtro-entrada" 
+      [class.active]="filtroTipo === 'entrada'"
+      (click)="setFiltro('entrada')">
+      <mat-icon style="color: #4caf50; font-size: 16px;">fiber_manual_record</mat-icon> Entradas
+    </button>
+    <button 
+      class="filtro-btn filtro-saida" 
+      [class.active]="filtroTipo === 'saida'"
+      (click)="setFiltro('saida')">
+      <mat-icon style="color: #f44336; font-size: 16px;">fiber_manual_record</mat-icon> Saídas
+    </button>
+  </div>
+
+  <div *ngIf="carregando && pontos.length === 0" class="loading-state">
+    <div class="spinner-large"></div>
+    <p>Carregando registros...</p>
+  </div>
+
+  <div *ngIf="mensagemErro" class="alert-danger">
+    <mat-icon class="alert-icon">cancel</mat-icon>
+    {{ mensagemErro }}
+  </div>
+
+  <div class="table-container" *ngIf="!carregando || pontos.length > 0">
+    <table class="table-pontos" *ngIf="pontosFiltrados.length > 0">
+      <thead>
+        <tr>
+          <th>Data & Hora</th>
+          <th>Tipo</th>
+          <th class="ip-column">IP de Origem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ponto of pontosFiltrados" class="table-row">
+          <td class="data-hora">
+            <mat-icon class="data-icon" style="font-size: 18px;">event</mat-icon>
+            {{ ponto.dataHora }}
+          </td>
+          <td>
+            <span [class]="ponto.tipo === 'Entrada' ? 'badge-entrada' : 'badge-saida'">
+              <mat-icon style="font-size: 16px;" [style.color]="ponto.tipo === 'Entrada' ? '#4caf50' : '#f44336'">fiber_manual_record</mat-icon>
+              {{ ponto.tipo }}
+            </span>
+          </td>
+          <td class="ip-text">{{ ponto.ipOrigem }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="pontosFiltrados.length === 0 && !carregando" class="empty-state">
+      <mat-icon class="empty-icon" style="font-size: 64px; color: #bbb;">inbox</mat-icon>
+      <h3>Nenhum registro encontrado</h3>
+      <p>{{ filtroTipo === 'todos' ? 'Você ainda não registrou nenhum ponto.' : 'Nenhum registro de ' + filtroTipo + ' encontrado.' }}</p>
+    </div>
+  </div>
+
+  <div class="resumo-card" *ngIf="pontos.length > 0">
+    <div class="resumo-item">
+      <span class="resumo-label">Total de Registros</span>
+      <span class="resumo-valor">{{ pontos.length }}</span>
+    </div>
+    <div class="resumo-item">
+      <span class="resumo-label"><mat-icon style="font-size: 16px; color: #4caf50;">fiber_manual_record</mat-icon> Entradas</span>
+      <span class="resumo-valor">{{ countByType('Entrada') }}</span>
+    </div>
+    <div class="resumo-item">
+      <span class="resumo-label"><mat-icon style="font-size: 16px; color: #f44336;">fiber_manual_record</mat-icon> Saídas</span>
+      <span class="resumo-valor">{{ countByType('Saída') }}</span>
+    </div>
+  </div>
+</div>

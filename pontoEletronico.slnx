@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="pontoeletronico.client/pontoeletronico.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="pontoEletronico.Server/pontoEletronico.Server.csproj" />
+</Solution>
